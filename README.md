@@ -8,10 +8,11 @@ Custom UI theme & styling overrides for **Hermes Agent** (Desktop, Web & CLI), b
 - **Restrained structure**: 1px borders (`#262626` dark / `#e5e5e5` light), minimal shadows, `12px`/`16px` radius scale.
 
 ## Structure
-- `theme/werewolf-theme.ts` — Hermes Desktop theme preset (`DesktopTheme`).
+- `theme/werewolf-theme.ts` — Hermes Desktop & Webapp theme preset (`DesktopTheme`).
 - `theme/werewolf.css` — Scoped CSS overrides (`:root[data-hermes-theme="werewolf"]`).
 - `skin/werewolf.yaml` — Hermes CLI/Web/Desktop skin (`~/.hermes/skins/werewolf.yaml`).
-- `scripts/apply.sh` — Injects the theme into `~/.hermes/hermes-agent/apps/desktop`, rebuilds, and updates `/Applications/Hermes.app`.
+- `components/` — Optional component overrides copied into `apps/desktop/src/components/` (e.g. `components/ui/button.tsx`).
+- `scripts/apply.sh` — Injects the theme, CSS, and component overrides into `~/.hermes/hermes-agent/apps/desktop`, rebuilds both **Desktop (`Hermes.app`)** and **Webapp (`dist-webapp`)**.
 - `scripts/revert.sh` — Reverts `hermes-agent` back to stock UI.
 
 ## Usage

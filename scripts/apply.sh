@@ -19,6 +19,11 @@ cp "$REPO_DIR/theme/werewolf.css" "$DESKTOP_DIR/src/werewolf.css"
 mkdir -p "$HERMES_HOME/skins"
 cp "$REPO_DIR/skin/werewolf.yaml" "$HERMES_HOME/skins/werewolf.yaml"
 
+if [ -d "$REPO_DIR/components" ] && [ -n "$(find "$REPO_DIR/components" -type f 2>/dev/null)" ]; then
+  echo "→ Installing werewolf-ui component overrides..."
+  cp -R "$REPO_DIR/components/." "$DESKTOP_DIR/src/components/"
+fi
+
 echo "→ Registering werewolf theme in presets.ts & styles.css..."
 python3 - "$PRESETS_FILE" "$STYLES_FILE" <<'PY'
 import sys
@@ -66,6 +71,9 @@ if pgrep -f "/Applications/Hermes.app/Contents/MacOS/Hermes" >/dev/null 2>&1; th
 fi
 
 "$HERMES_BIN" desktop --build-only --force-build
+
+echo "→ Rebuilding Hermes Webapp..."
+"$HERMES_BIN" webapp --build-only --force-build
 
 # Ensure /Applications/Hermes.app is updated on macOS
 REBUILT_APP="$DESKTOP_DIR/release/mac-arm64/Hermes.app"
