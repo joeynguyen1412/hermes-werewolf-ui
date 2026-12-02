@@ -1,0 +1,18 @@
+name: werewolf
+description: Minimal monochrome-first theme from werewolf-ui
+colors:
+  background: "#0a0a0a"
+  ui_text: "#f5f5f5"
+  ui_accent: "#f5f5f5"
+  banner_border: "#262626"
+  banner_title: "#f5f5f5"
+  banner_text: "#a4a4a4"
+  banner_accent: "#f5f5f5"
+  prompt: "#f5f5f5"
+  response_border: "#262626"
+  tool_prefix: "#a4a4a4"
+  ok: "#4dcd73"
+  warn: "#edb417"
+  error: "#ff9992"
+  status_bar_bg: "#111111"
+  status_bar_text: "#a4a4a4"

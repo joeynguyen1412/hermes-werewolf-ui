@@ -1,0 +1,82 @@
+/* Werewolf UI overrides for Hermes Desktop
+   Scoped to :root[data-hermes-theme="werewolf"] so other themes stay untouched. */
+
+:root[data-hermes-theme="werewolf"] {
+  --ww-radius-inner: 6px;
+  --ww-radius-item: 11px;
+  --ww-radius-element: 12px;
+  --ww-radius-container: 16px;
+  --ww-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --radius: var(--ww-radius-element);
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Crisp 1px borders, minimal shadows */
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-hermes-theme="werewolf"][data-hermes-mode="dark"] {
+  --ww-border: #262626;
+  --ww-border-strong: #404040;
+  --ww-surface: #111111;
+  --ww-raised: #181818;
+  --ww-sunken: #060606;
+  --ww-hover: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-hermes-theme="werewolf"][data-hermes-mode="light"] {
+  --ww-border: #e5e5e5;
+  --ww-border-strong: #d4d4d4;
+  --ww-surface: #fafafa;
+  --ww-raised: #ffffff;
+  --ww-sunken: #f4f4f4;
+  --ww-hover: rgba(0, 0, 0, 0.04);
+}
+
+:root[data-hermes-theme="werewolf"] body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+:root[data-hermes-theme="werewolf"] code,
+:root[data-hermes-theme="werewolf"] pre,
+:root[data-hermes-theme="werewolf"] kbd {
+  font-family: var(--font-mono);
+}
+
+/* Restrained borders & clean surfaces for cards, composer, and popovers */
+:root[data-hermes-theme="werewolf"] [data-slot="card"],
+:root[data-hermes-theme="werewolf"] .composer-dock-card {
+  border-color: var(--ww-border);
+  border-radius: var(--ww-radius-container);
+  box-shadow: none;
+}
+
+:root[data-hermes-theme="werewolf"] [data-slot="popover-content"],
+:root[data-hermes-theme="werewolf"] [data-slot="dialog-content"],
+:root[data-hermes-theme="werewolf"] [data-slot="dropdown-menu-content"] {
+  border-color: var(--ww-border);
+  border-radius: var(--ww-radius-element);
+  transition-timing-function: var(--ww-ease-standard);
+}
+
+/* Crisp subtle scrollbars */
+:root[data-hermes-theme="werewolf"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+:root[data-hermes-theme="werewolf"] ::-webkit-scrollbar-thumb {
+  background: var(--ww-border-strong);
+  border-radius: 9999px;
+}
+
+:root[data-hermes-theme="werewolf"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
