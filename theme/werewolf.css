@@ -1,12 +1,21 @@
-/* Werewolf UI overrides for Hermes Desktop
+/* Werewolf UI overrides for Hermes Desktop & Webapp
    Scoped to :root[data-hermes-theme="werewolf"] so other themes stay untouched. */
 
 :root[data-hermes-theme="werewolf"] {
   --ww-radius-inner: 6px;
-  --ww-radius-item: 11px;
-  --ww-radius-element: 12px;
-  --ww-radius-container: 16px;
+  --ww-radius-item: 15px;
+  --ww-radius-element: 24px;
+  --ww-radius-container: 20px;
+  --ww-radius-page: 28px;
   --ww-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ww-ease-spring: linear(
+    0, 0.001 0.5%, 0.005 1.3%, 0.018 2.5%, 0.03 3.3%, 0.043 4%, 0.058 4.8%,
+    0.081 5.8%, 0.119 7.2%, 0.161 8.8%, 0.361 15.5%, 0.453 18.8%, 0.499 20.5%,
+    0.542 22.3%, 0.583 24%, 0.621 25.8%, 0.657 27.5%, 0.689 29.3%, 0.719 31%,
+    0.747 32.8%, 0.772 34.5%, 0.798 36.5%, 0.819 38.3%, 0.84 40.3%, 0.861 42.5%,
+    0.88 44.8%, 0.898 47.3%, 0.913 49.8%, 0.927 52.5%, 0.94 55.3%, 0.951 58.3%,
+    0.96 61.5%, 0.975 68.3%, 0.985 76%, 0.993 86.3%, 0.997 99.8%, 1
+  );
 
   --radius: var(--ww-radius-element);
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -20,21 +29,31 @@
 }
 
 :root[data-hermes-theme="werewolf"][data-hermes-mode="dark"] {
-  --ww-border: #262626;
-  --ww-border-strong: #404040;
+  --ww-page: #0a0a0a;
   --ww-surface: #111111;
   --ww-raised: #181818;
   --ww-sunken: #060606;
+  --ww-border: #262626;
+  --ww-border-strong: #404040;
+  --ww-text-primary: #f5f5f5;
+  --ww-text-secondary: #a4a4a4;
+  --ww-text-tertiary: #747474;
   --ww-hover: rgba(255, 255, 255, 0.06);
+  --ww-pressed: rgba(255, 255, 255, 0.1);
 }
 
 :root[data-hermes-theme="werewolf"][data-hermes-mode="light"] {
-  --ww-border: #e5e5e5;
-  --ww-border-strong: #d4d4d4;
+  --ww-page: #ffffff;
   --ww-surface: #fafafa;
   --ww-raised: #ffffff;
   --ww-sunken: #f4f4f4;
+  --ww-border: #e5e5e5;
+  --ww-border-strong: #d4d4d4;
+  --ww-text-primary: #171717;
+  --ww-text-secondary: #5d5d5d;
+  --ww-text-tertiary: #868686;
   --ww-hover: rgba(0, 0, 0, 0.04);
+  --ww-pressed: rgba(0, 0, 0, 0.08);
 }
 
 :root[data-hermes-theme="werewolf"] body {
@@ -50,23 +69,62 @@
   font-family: var(--font-mono);
 }
 
-/* Restrained borders & clean surfaces for cards, composer, and popovers */
+/* Inputs & form controls */
+:root[data-hermes-theme="werewolf"] .desktop-input-chrome {
+  background-color: var(--ww-sunken);
+  border-color: var(--ww-border);
+  border-radius: var(--ww-radius-element);
+}
+
+:root[data-hermes-theme="werewolf"] .desktop-input-chrome:hover:not(:disabled) {
+  border-color: var(--ww-border-strong);
+}
+
+:root[data-hermes-theme="werewolf"] .desktop-input-chrome:focus,
+:root[data-hermes-theme="werewolf"] .desktop-input-chrome:focus-within {
+  border-color: var(--ww-text-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ww-text-primary) 14%, transparent);
+}
+
+/* Sidebar surfaces & items */
+:root[data-hermes-theme="werewolf"] [data-slot="sidebar"],
+:root[data-hermes-theme="werewolf"] [data-slot="sidebar-inner"] {
+  border-color: var(--ww-border);
+}
+
+:root[data-hermes-theme="werewolf"] [data-slot="sidebar-menu-button"] {
+  border-radius: var(--ww-radius-inner);
+  transition: background-color 140ms var(--ww-ease-standard), color 140ms var(--ww-ease-standard);
+}
+
+/* Cards, Composer dock, and Code blocks */
 :root[data-hermes-theme="werewolf"] [data-slot="card"],
 :root[data-hermes-theme="werewolf"] .composer-dock-card {
-  border-color: var(--ww-border);
+  background-color: var(--ww-surface);
+  border: 1px solid var(--ww-border);
   border-radius: var(--ww-radius-container);
   box-shadow: none;
 }
 
+:root[data-hermes-theme="werewolf"] pre {
+  background-color: var(--ww-sunken) !important;
+  border: 1px solid var(--ww-border);
+  border-radius: var(--ww-radius-element);
+}
+
+/* Popovers, Dialogs, Menus — elevated surfaces with restrained 1px border */
 :root[data-hermes-theme="werewolf"] [data-slot="popover-content"],
 :root[data-hermes-theme="werewolf"] [data-slot="dialog-content"],
-:root[data-hermes-theme="werewolf"] [data-slot="dropdown-menu-content"] {
-  border-color: var(--ww-border);
+:root[data-hermes-theme="werewolf"] [data-slot="dropdown-menu-content"],
+:root[data-hermes-theme="werewolf"] [data-slot="context-menu-content"],
+:root[data-hermes-theme="werewolf"] [data-slot="select-content"] {
+  background-color: var(--ww-raised);
+  border: 1px solid var(--ww-border);
   border-radius: var(--ww-radius-element);
   transition-timing-function: var(--ww-ease-standard);
 }
 
-/* Crisp subtle scrollbars */
+/* Subtle minimal scrollbars */
 :root[data-hermes-theme="werewolf"] ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
